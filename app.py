@@ -46,6 +46,24 @@ div.stButton>button p { color: #ffffff !important; }
     color: #241b2b !important;
 }
 [data-testid="stAlert"] p { color: #241b2b !important; }
+[data-testid="stAlert"] {
+    background: #eee7f7 !important;
+    border: 1px solid #d8c7eb !important;
+}
+[data-testid="stAlert"] * {
+    color: #30203d !important;
+}
+[data-testid="stMetricDelta"] {
+    background: #176b4b !important;
+    border-radius: 999px !important;
+    padding: 3px 9px !important;
+}
+[data-testid="stMetricDelta"] * {
+    color: #ffffff !important;
+}
+[data-testid="stMetricDelta"] svg {
+    fill: #ffffff !important;
+}
 </style>
 """,unsafe_allow_html=True)
 
