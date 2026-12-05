@@ -6,11 +6,46 @@ from datetime import date, timedelta
 st.set_page_config(page_title="PhonePe Plus", page_icon="💜", layout="wide")
 st.markdown("""
 <style>
-.stApp{background:#faf8fc}
-[data-testid="stSidebar"]{background:#f2eafa}
-.hero{background:linear-gradient(120deg,#5F259F,#9460C8);color:white;padding:28px 32px;border-radius:18px;margin-bottom:18px}
-.hero h1{color:white}.hero p{color:#f4eaff}
-div.stButton>button{border-radius:10px}
+/* Explicit high-contrast palette: Streamlit theme defaults can otherwise make text white on a pale background. */
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+    background: #faf8fc !important;
+    color: #241b2b !important;
+}
+.stApp p, .stApp label, .stApp li, .stApp span, .stApp div,
+.stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5,
+[data-testid="stMetricLabel"], [data-testid="stMetricValue"],
+[data-testid="stCaptionContainer"], [data-testid="stMarkdownContainer"] {
+    color: #241b2b;
+}
+[data-testid="stSidebar"] {
+    background: #f0e6fa !important;
+}
+[data-testid="stSidebar"] * {
+    color: #30203d !important;
+}
+[data-testid="stSidebar"] [aria-checked="true"] * {
+    color: #5F259F !important;
+    font-weight: 700;
+}
+.hero {
+    background: linear-gradient(120deg,#5F259F,#9460C8);
+    color: #ffffff !important;
+    padding: 28px 32px;
+    border-radius: 18px;
+    margin-bottom: 18px;
+}
+.hero h1, .hero p { color: #ffffff !important; }
+div.stButton>button {
+    border-radius: 10px;
+    color: #ffffff !important;
+    background: #5F259F !important;
+    border: 1px solid #5F259F !important;
+}
+div.stButton>button p { color: #ffffff !important; }
+[data-testid="stDataFrame"], [data-testid="stTable"] {
+    color: #241b2b !important;
+}
+[data-testid="stAlert"] p { color: #241b2b !important; }
 </style>
 """,unsafe_allow_html=True)
 
@@ -55,7 +90,7 @@ if page=="Home":
     with left:
         st.subheader("Where your money goes")
         cat=df.groupby("Category",as_index=False).Amount.sum()
-        st.plotly_chart(px.pie(cat,names="Category",values="Amount",hole=.55),use_container_width=True)
+        st.plotly_chart(px.pie(cat,names="Category",values="Amount",hole=.55,template="plotly_white"),use_container_width=True)
     with right:
         st.subheader("Three ways PhonePe Plus helps")
         st.markdown("**📊 Manage Money**\n\nUnderstand spending, set budgets and receive alerts.\n\n**🌱 Grow Money**\n\nTrack savings goals and explore financial products.\n\n**👨‍👩‍👧 Manage Family Money**\n\nPlan household budgets and remember bills.")
@@ -80,7 +115,7 @@ elif page=="Expense Manager":
     with l:
         st.subheader("Spending by category")
         cat=df.groupby("Category",as_index=False).Amount.sum()
-        st.plotly_chart(px.bar(cat,x="Category",y="Amount",color="Category"),use_container_width=True)
+        st.plotly_chart(px.bar(cat,x="Category",y="Amount",color="Category",template="plotly_white"),use_container_width=True)
     with r:
         st.subheader("Transactions")
         st.dataframe(df,use_container_width=True,hide_index=True)
